@@ -1,11 +1,22 @@
 <%# app/views/pages/landing.html.erb %>
-<div>
-  <h1>Twist</h1>
 
-  <% if current_user %>
-    <p>hi <%= current_user.name.downcase %></p>
-    <%= button_to "log out", logout_path, method: :delete %>
-  <% else %>
-    <%= button_to "log in with Hack Club", "/auth/hack_club", method: :post, data: { turbo: false } %>
-  <% end %>
+
+<div class="bg-grid fixed bg-[#FFFDF0]"></div>
+<div class="absolute z-10 flex flex-col w-full h-full p-10">
+  <div class="bg-[#FFF9C4] h-full w-full rounded-3xl">
+    <%= link_to "https://hackclub.com" do %>
+      <%= image_tag "hack-club-flag.webp",
+                    alt: "Hack Club Flag",
+                    class: "opacity-65 cursor-pointer transition-all duration-300 ease-in-out hover:opacity-100"
+      %>
+    <% end %>
+    <h1 class="text-3xl font-bold">Twist</h1>
+
+    <% if current_user %>
+      <p>hi <%= current_user.name.downcase %></p>
+      <%= button_to "log out", logout_path, method: :delete %>
+    <% else %>
+      <%= button_to "log in with Hack Club", "/auth/hack_club", method: :post, data: { turbo: false } %>
+    <% end %>
+  </div>
 </div>

@@ -57,6 +57,9 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  # Auto-refresh the browser when views/assets change in development
+  gem "hotwire-livereload"
 end
 
 group :test do
@@ -68,3 +71,4 @@ end
 gem 'omniauth-oauth2'
 gem 'omniauth-rails_csrf_protection'
 gem "dotenv-rails"
+gem "tailwindcss-rails", "~> 4.7"

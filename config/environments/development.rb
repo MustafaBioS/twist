@@ -6,6 +6,11 @@ Rails.application.configure do
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true
 
+  # hotwire-livereload: file events don't cross the WSL/Windows boundary, so
+  # poll instead; also watch the Tailwind build output so CSS changes refresh.
+  config.hotwire_livereload.listen_options = { force_polling: true, latency: 0.5 }
+  config.hotwire_livereload.listen_paths << Rails.root.join("app/assets/builds")
+
   # Do not eager load code on boot.
   config.eager_load = false
 
