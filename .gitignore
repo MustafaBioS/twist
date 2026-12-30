@@ -38,3 +38,13 @@
 
 /app/assets/builds/*
 !/app/assets/builds/.keep
+
+# RubyMine project files
+/.idea/
+*.iml
+
+# RubyMine RBS collection cache
+/.gem_rbs_collection/
+
+# RubyMine RBS lock files saved with a broken Windows-path filename
+/*rbs_collection*
